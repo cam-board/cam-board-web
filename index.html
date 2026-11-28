@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <!-- 內容安全政策：只執行這個網站自己的 script，不執行 HTML 裡的行內 script，也不連到任何別的主機。 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cam-board</title>
+  <meta name="description" content="把手機當成白板的鏡頭：手機拍手寫的紙，電腦接投影機投出來。兩台裝置在同一個網路內直接連線，不經過任何伺服器。">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <img src="favicon.png" alt="">
+    <span class="title">cam-board</span>
+  </header>
+  <main>
+    <nav class="tabs" id="tabs">
+      <button data-tab="intro" class="active">介紹</button>
+      <button data-tab="install">安裝說明</button>
+      <button data-tab="privacy">你的畫面去了哪裡</button>
+    </nav>
+
+    <section id="intro">
+      <div class="card">
+        <h1>把手機當成白板的鏡頭</h1>
+        <p>手機架在桌上拍你手寫的紙，電腦接投影機把畫面投出來。
+          兩台裝置在同一個網路內直接連線，不經過任何伺服器，也不用登入；沒有網際網路、只開手機熱點也能用。</p>
+      </div>
+
+      <div class="card">
+        <div class="app">
+          <img src="cam-board-client-icon.png" alt="鄉民看板的圖示" width="96" height="96" class="android">
+          <div class="grow">
+            <h2>鄉民看板</h2>
+            <p class="muted">看板端・Android 手機</p>
+            <p>拍紙的那一邊。按「註冊」之後，同一個網路上的電腦就找得到這個看板。
+              可以縮放、點擊對焦、切換前後鏡頭；按「拍照」把現在的畫面傳給正在抄錄的人。</p>
+            <p class="row" id="client-download" hidden>
+              <a id="client-link" class="btn primary" href="">下載鄉民看板</a>
+              <span id="client-version" class="muted"></span>
+            </p>
+            <p class="muted">需要 Android 7.0 以上。目前沒有在 Google Play 上架。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="app">
+          <img src="cam-board-host-icon.png" alt="看板的鄉民的圖示" width="96" height="96">
+          <div class="grow">
+            <h2>看板的鄉民</h2>
+            <p class="muted">鄉民端・Mac</p>
+            <p>看畫面的那一邊。在清單上點一個看板就開始看，視窗永遠等於畫面的大小，不留黑邊。
+              可以旋轉、左右反轉、放到最大；按「我要抄錄」之後，看板端每拍一張就存一張圖到你選的資料夾。</p>
+            <p class="row" id="host-download" hidden>
+              <a id="host-link" class="btn primary" href="">下載看板的鄉民</a>
+              <span id="host-version" class="muted"></span>
+            </p>
+            <p class="muted">需要 macOS 12 以上，Intel 與 Apple 晶片的 Mac 都可以用。第一次打開會被系統擋下來，請看「安裝說明」。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>怎麼用</h2>
+        <ol>
+          <li>手機和電腦連到同一個 Wi-Fi，或讓電腦連上手機開的熱點。</li>
+          <li>在手機上打開「鄉民看板」，取一個名稱，按「註冊」。</li>
+          <li>在電腦上打開「看板的鄉民」，點清單上的那個看板。清單上沒有時，手動輸入手機畫面上顯示的位址。</li>
+          <li>不想給看了，在手機上按「不給看了」；不想看了，在電腦上按「不看了」。</li>
+        </ol>
+        <p class="muted">一個看板可以同時給好幾台電腦看。使用時手機要停在「鄉民看板」的畫面，切到別的 App 畫面可能會停。</p>
+      </div>
+    </section>
+
+    <section id="install" hidden>
+      <div class="card">
+        <h2>鄉民看板（Android）</h2>
+        <ol>
+          <li>用手機打開這個網頁，按「下載鄉民看板」。</li>
+          <li>下載完成後點那個檔案。手機會問要不要允許這個來源安裝 App，選允許。</li>
+          <li>第一次使用時，手機會問要不要允許使用相機，選允許。</li>
+        </ol>
+        <p class="muted">因為不是從 Google Play 安裝的，手機可能會多問一次是否確定要安裝。</p>
+      </div>
+      <div class="card">
+        <h2>看板的鄉民（Mac）</h2>
+        <ol>
+          <li>按「下載看板的鄉民」，下載完成後點兩下解壓縮，把「看板的鄉民」拖到「應用程式」。</li>
+          <li>點兩下打開。系統會說無法打開，因為無法驗證開發者。這時先按「完成」。</li>
+          <li>打開「系統設定 → 隱私權與安全性」，往下捲，會看到「看板的鄉民」已被阻擋的訊息，按旁邊的「強制打開」，再輸入這台 Mac 的密碼。</li>
+          <li>之後就可以直接打開，不會再問。</li>
+          <li>系統問要不要允許「看板的鄉民」尋找區域網路上的裝置時，選允許，否則找不到看板。</li>
+        </ol>
+        <p class="muted">會被擋是因為這個 App 沒有經過 Apple 付費的開發者驗證，不是因為它有問題。</p>
+      </div>
+    </section>
+
+    <section id="privacy" hidden>
+      <div class="card">
+        <h2>你的畫面去了哪裡</h2>
+        <ul>
+          <li>畫面只從手機直接傳到正在看的那台電腦，不經過任何伺服器。我們沒有伺服器，也收不到任何東西。</li>
+          <li>不用登入，不收集任何資料，沒有廣告，也沒有任何分析工具。只傳畫面，不傳聲音。</li>
+          <li>抄錄的圖只存在按下「我要抄錄」的那台電腦上、你自己選的資料夾裡。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>要注意的地方</h2>
+        <ul>
+          <li>按了「註冊」就代表同意被看：同一個網路上任何裝了「看板的鄉民」的人都可以直接看到畫面，不會再問你。</li>
+          <li>畫面和照片在這個網路內傳送時沒有另外加密。請在你信任的網路上使用，例如自己的 Wi-Fi 或自己手機開的熱點。</li>
+          <li>不想被看到時，按「不給看了」或「撤銷註冊」。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer>阿舍老師</footer>
+  <script src="js/config.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

@@ -3,15 +3,19 @@
   const $ = (id) => document.getElementById(id);
 
   // 下載按鈕：連到各自 repo 的 GitHub Releases。
-  function download(part, version, extension) {
+  function download(part, version, extension, sha256) {
     if (!version) return;
     $(`${part}-link`).href =
       `https://github.com/beethoreven/cam-board-${part}/releases/download/v${version}/cam-board-${part}-${version}.${extension}`;
     $(`${part}-version`).textContent = `版本 ${version}`;
     $(`${part}-download`).hidden = false;
+    if (sha256) {
+      $(`${part}-sha`).textContent = sha256;
+      $(`${part}-check`).hidden = false;
+    }
   }
-  download("client", cfg.clientVersion, "apk");
-  download("host", cfg.hostVersion, "zip");
+  download("client", cfg.clientVersion, "apk", cfg.clientSha256);
+  download("host", cfg.hostVersion, "zip", cfg.hostSha256);
 
   // 頁籤：網址帶 ?tab=，可以直接分享某一頁。
   const tabs = ["intro", "install", "privacy"];

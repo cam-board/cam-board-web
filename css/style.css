@@ -67,6 +67,7 @@ ol, ul { margin: 8px 0; padding-left: 22px; }
 li { margin: 4px 0; }
 .muted { color: var(--muted); font-size: 13px; }
 h2 + .muted { margin-top: 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
 .app { display: flex; gap: 16px; align-items: flex-start; }
 .app img { flex: none; }
 .app img.android { border-radius: 22px; }

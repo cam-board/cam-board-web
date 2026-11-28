@@ -28,6 +28,9 @@
   }
 }
 * { box-sizing: border-box; }
+/* 瀏覽器內建的 hidden 樣式會被任何設了 display 的規則蓋掉（例如下面的 .row），
+   不加這一條的話，寫了 hidden 的下載按鈕照樣看得到。 */
+[hidden] { display: none !important; }
 html, body { margin: 0; padding: 0; }
 body {
   background: var(--bg);

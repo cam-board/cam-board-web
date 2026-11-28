@@ -17,8 +17,8 @@ cam-board 沒有伺服器也沒有登入，所以這個網站沒有管理後台�
 ## 出新版時
 
 1. 把安裝檔上傳到各自 repo 的 GitHub Releases，標籤和檔名要照這個格式，下載按鈕的網址是照它組出來的：
-   - 看板端：`beethoreven/cam-board-client`，標籤 `v1.0.0`，檔名 `cam-board-client-1.0.0.apk`
-   - 鄉民端：`beethoreven/cam-board-host`，標籤 `v1.0.0`，檔名 `cam-board-host-1.0.0.zip`（把 `看板的鄉民.app` 壓成 zip）
+   - 看板端：`beethoreven/cam-board-client`，標籤 `v1.1.0`，檔名 `cam-board-client-1.1.0.apk`
+   - 鄉民端：`beethoreven/cam-board-host`，標籤 `v1.1.0`，檔名 `cam-board-host-1.1.0.zip`（把 `看板的鄉民.app` 壓成 zip）
 2. 改 `js/config.js` 裡的版本號和檢查碼（SHA-256）。版本留空字串就不顯示那個下載按鈕。
 3. 推上來之前先確認下載得到、檢查碼對得上。
 

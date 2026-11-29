@@ -46,7 +46,7 @@ Mac 版沒有經過 Apple 的公證，系統沒辦法幫使用者確認下載到
 安裝檔放在兩個 app 各自 repo 的 GitHub Releases，這裡只記版本號和檢查碼（`js/config.js`），下載連結是照固定的格式組出來的：
 
 - 看板端：`beethoreven/cam-board-client`，標籤 `v<版本>`，檔名 `cam-board-client-<版本>.apk`
-- 鄉民端：`beethoreven/cam-board-host`，標籤 `v<版本>`，檔名 `cam-board-host-<版本>.zip`
+- 鄉民端：`beethoreven/cam-board-host`，標籤 `v<版本>`，檔名 `cam-board-host-<版本>.<格式>`。格式寫在 `js/config.js` 的 `hostFormat`：1.3.0 以前是 `zip`，1.4.0 起是 `dmg`；安裝說明會跟著它顯示對應的步驟。
 
 版本留空字串時，那一個下載按鈕不會顯示。
 
@@ -56,7 +56,7 @@ Mac 版沒有經過 Apple 的公證，系統沒辦法幫使用者確認下載到
 |---|---|
 | `index.html` | 整個網站的內容 |
 | `css/style.css` | 樣式，跟著系統的深淺色 |
-| `js/config.js` | 目前提供下載的版本與檢查碼 |
+| `js/config.js` | 目前提供下載的版本、鄉民端安裝檔的格式、檢查碼 |
 | `js/home.js` | 組出下載連結、切換頁籤 |
 | `*.png` | 兩個 app 的圖示與網站圖示 |
 
@@ -155,7 +155,7 @@ The Mac app is not notarised by Apple, so the system cannot confirm for the user
 The installers are in the GitHub Releases of each app's own repo; this repo only records the version and checksum (`js/config.js`), and the download links are built from a fixed pattern:
 
 - Board side: `beethoreven/cam-board-client`, tag `v<version>`, file `cam-board-client-<version>.apk`
-- Viewer side: `beethoreven/cam-board-host`, tag `v<version>`, file `cam-board-host-<version>.zip`
+- Viewer side: `beethoreven/cam-board-host`, tag `v<version>`, file `cam-board-host-<version>.<format>`. The format is `hostFormat` in `js/config.js`: `zip` up to 1.3.0, `dmg` from 1.4.0 on; the install instructions show the matching steps.
 
 When a version is an empty string, that download button is not shown.
 
@@ -165,7 +165,7 @@ When a version is an empty string, that download button is not shown.
 |---|---|
 | `index.html` | All of the site's content |
 | `css/style.css` | Styles; follows the system's light or dark mode |
-| `js/config.js` | The versions currently offered and their checksums |
+| `js/config.js` | The versions currently offered, the viewer installer's format, and the checksums |
 | `js/home.js` | Builds the download links and switches tabs |
 | `*.png` | Icons of the two apps and the site icon |
 

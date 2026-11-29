@@ -15,7 +15,15 @@
     }
   }
   download("client", cfg.clientVersion, "apk", cfg.clientSha256);
-  download("host", cfg.hostVersion, "zip", cfg.hostSha256);
+  // 鄉民端的安裝檔 1.3.0 以前是 zip，之後是 dmg；安裝說明裡兩種寫法都有，只顯示對的那一種。
+  const hostFormat = cfg.hostFormat === "dmg" ? "dmg" : "zip";
+  download("host", cfg.hostVersion, hostFormat, cfg.hostSha256);
+  for (const element of document.querySelectorAll("[data-host-format]")) {
+    element.hidden = element.dataset.hostFormat !== hostFormat;
+  }
+  if (cfg.hostVersion) {
+    $("host-file").textContent = `cam-board-host-${cfg.hostVersion}.${hostFormat}`;
+  }
 
   // 頁籤：網址帶 ?tab=，可以直接分享某一頁。
   const tabs = ["intro", "install", "privacy"];

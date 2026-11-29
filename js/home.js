@@ -24,6 +24,21 @@
   if (cfg.hostVersion) {
     $("host-file").textContent = `cam-board-host-${cfg.hostVersion}.${hostFormat}`;
   }
+  // 鄉民端的 Windows 版放在它自己的 Release（標籤 v<版本>-windows）：安裝檔要在
+  // Windows 上建，跟 Mac 的不是同一台電腦，而 Release 發布之後不能再加檔案。
+  if (cfg.hostWindowsVersion) {
+    const version = cfg.hostWindowsVersion;
+    const file = `cam-board-host-${version}-setup.exe`;
+    $("host-windows-link").href =
+      `https://github.com/beethoreven/cam-board-host/releases/download/v${version}-windows/${file}`;
+    $("host-windows-version").textContent = `版本 ${version}`;
+    $("host-windows-download").hidden = false;
+    $("host-windows-file").textContent = file;
+    if (cfg.hostWindowsSha256) {
+      $("host-windows-sha").textContent = cfg.hostWindowsSha256;
+      $("host-windows-check").hidden = false;
+    }
+  }
 
   // 頁籤：網址帶 ?tab=，可以直接分享某一頁。
   const tabs = ["intro", "install", "privacy"];

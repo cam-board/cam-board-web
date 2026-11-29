@@ -53,15 +53,20 @@
           <img src="cam-board-host-icon.png" alt="看板的鄉民的圖示" width="96" height="96">
           <div class="grow">
             <h2>看板的鄉民</h2>
-            <p class="muted">鄉民端・Mac</p>
+            <p class="muted">鄉民端・Mac、Windows</p>
             <p>看畫面的那一邊。在清單上點一個看板就開始看，視窗永遠等於畫面的大小，不留黑邊。
               可以旋轉、左右反轉、放到最大；按「我要抄錄」之後，看板端每拍一張就存一張圖到你選的資料夾。</p>
             <p class="row" id="host-download" hidden>
-              <a id="host-link" class="btn primary" href="">下載看板的鄉民</a>
+              <a id="host-link" class="btn primary" href="">下載 Mac 版</a>
               <span id="host-version" class="muted"></span>
             </p>
             <p class="muted check" id="host-check" hidden>檢查碼（SHA-256）：<code id="host-sha"></code></p>
-            <p class="muted">在 macOS 26 的 Intel Mac 上測試過。macOS 12 以上、Apple 晶片的 Mac 也裝得起來，但沒有實際測試過。第一次打開會被系統擋下來，請看「安裝說明」。</p>
+            <p class="row" id="host-windows-download" hidden>
+              <a id="host-windows-link" class="btn primary" href="">下載 Windows 版</a>
+              <span id="host-windows-version" class="muted"></span>
+            </p>
+            <p class="muted check" id="host-windows-check" hidden>檢查碼（SHA-256）：<code id="host-windows-sha"></code></p>
+            <p class="muted">Mac 版在 macOS 26 的 Intel Mac 上測試過。macOS 12 以上、Apple 晶片的 Mac 也裝得起來，但沒有實際測試過。Windows 版在 Windows 10 上測試過，Windows 11 沒有實際測試過。兩種第一次打開都會被系統擋下來，請看「安裝說明」。</p>
           </div>
         </div>
       </div>
@@ -91,8 +96,8 @@
       <div class="card">
         <h2>看板的鄉民（Mac）</h2>
         <ol>
-          <li data-host-format="zip">按「下載看板的鄉民」，下載完成後點兩下解壓縮，把「看板的鄉民」拖到「應用程式」。</li>
-          <li data-host-format="dmg" hidden>按「下載看板的鄉民」，下載完成後點兩下打開，把「看板的鄉民」拖到旁邊的「應用程式」。</li>
+          <li data-host-format="zip">按「下載 Mac 版」，下載完成後點兩下解壓縮，把「看板的鄉民」拖到「應用程式」。</li>
+          <li data-host-format="dmg" hidden>按「下載 Mac 版」，下載完成後點兩下打開，把「看板的鄉民」拖到旁邊的「應用程式」。</li>
           <li>點兩下打開。系統會說無法打開，因為無法驗證開發者。這時先按「完成」。</li>
           <li>打開「系統設定 → 隱私權與安全性」，往下捲，會看到「看板的鄉民」已被阻擋的訊息，按旁邊的「強制打開」，再輸入這台 Mac 的密碼。</li>
           <li>之後就可以直接打開，不會再問。</li>
@@ -101,9 +106,23 @@
         <p class="muted">會被擋是因為這個 App 沒有經過 Apple 付費的開發者驗證，不是因為它有問題。</p>
       </div>
       <div class="card">
+        <h2>看板的鄉民（Windows）</h2>
+        <ol>
+          <li>按「下載 Windows 版」，下載完成後點兩下那個檔案。</li>
+          <li>Windows 會跳出「Windows 已保護您的電腦」。按「其他資訊」，再按「仍要執行」。</li>
+          <li>安裝程式是英文的，一路按「Next」和「Install」就好，不需要系統管理員的密碼。</li>
+          <li>裝好後從開始功能表打開「看板的鄉民」。</li>
+          <li>防火牆問要不要允許「看板的鄉民」連線時，選允許。</li>
+        </ol>
+        <p class="muted">會被擋是因為這個安裝檔沒有付費的數位簽章，不是因為它有問題。</p>
+        <p class="muted">清單上一直沒有看板時：Windows 或防毒軟體的防火牆把目前的網路當成「公用」網路時，會擋掉用來尋找看板的訊號。把這個網路改成「私人」或「信任」，或直接在下方手動輸入手機畫面上顯示的位址。</p>
+      </div>
+      <div class="card">
         <h2>確認下載到的檔案沒有被換過</h2>
-        <p>系統沒辦法幫你驗證這兩個安裝檔，所以「介紹」頁的下載按鈕下面各附了一串檢查碼。想確認的話，在 Mac 的「終端機」輸入下面這一行（把檔名換成你下載的那個），印出來的那一串要跟網頁上的一模一樣：</p>
+        <p>系統沒辦法幫你驗證這些安裝檔，所以「介紹」頁的下載按鈕下面各附了一串檢查碼。想確認的話，在 Mac 的「終端機」輸入下面這一行（把檔名換成你下載的那個），印出來的那一串要跟網頁上的一模一樣：</p>
         <p><code>shasum -a 256 ~/Downloads/<span id="host-file">cam-board-host-1.4.0.dmg</span></code></p>
+        <p>在 Windows 上，打開「PowerShell」輸入這一行（大小寫不一樣沒關係）：</p>
+        <p><code>Get-FileHash $HOME\Downloads\<span id="host-windows-file">cam-board-host-1.4.0-setup.exe</span></code></p>
         <p class="muted">不一樣就不要打開，請重新下載。</p>
       </div>
     </section>

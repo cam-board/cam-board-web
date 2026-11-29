@@ -6,9 +6,9 @@
 // hostFormat 是鄉民端安裝檔的格式：1.3.0 以前是 "zip"，1.4.0 起是 "dmg"。安裝說明會跟著它換。
 // 版本留空字串就不顯示那一個下載按鈕。
 window.CAM_BOARD_CONFIG = {
-  clientVersion: "1.3.0",
-  clientSha256: "58d631b3e6d51e2a36c04aa884090e22d5450095d450b6bf6e600c49ebd13375",
-  hostVersion: "1.3.0",
-  hostFormat: "zip",
-  hostSha256: "7002c77945b3870d63c29786e007dc25dd0b65d61bf4e66ad97ff8b472de9b82",
+  clientVersion: "1.4.0",
+  clientSha256: "0673fbabe4ba880641987afd8745a7bbbeede23182e2690b5a83de7d4f4b79cf",
+  hostVersion: "1.4.0",
+  hostFormat: "dmg",
+  hostSha256: "c6b985438579803ecaa4b62f11a57392729739af091f427c7ee44bfe13e38857",
 };

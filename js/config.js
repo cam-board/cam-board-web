@@ -5,8 +5,8 @@
 //   鄉民端：https://github.com/beethoreven/cam-board-host/releases    標籤 v<版本>，檔名 cam-board-host-<版本>.zip
 // 版本留空字串就不顯示那一個下載按鈕。
 window.CAM_BOARD_CONFIG = {
-  clientVersion: "1.1.0",
-  clientSha256: "a4e76dd22477e01d44894fc9bc23ddb2e1fce5a81dfcca68e7bc2f9493653aa1",
-  hostVersion: "1.1.0",
-  hostSha256: "d1e3a7d4ddc563ac7c8a6dd16d4f2a2a714d21d9917fa94b93a251d5444ecb1c",
+  clientVersion: "1.2.0",
+  clientSha256: "e1ec35d4688df12244c00f21157b682c7949ec8b763357b5b6ca068619fc3918",
+  hostVersion: "1.2.0",
+  hostSha256: "34c333a7e022db5960ba474f14658624ae50e3402ae8f6b4b7c6e5dd96b2f1b5",
 };

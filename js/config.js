@@ -13,6 +13,6 @@ window.CAM_BOARD_CONFIG = {
   hostVersion: "1.4.0",
   hostFormat: "dmg",
   hostSha256: "c6b985438579803ecaa4b62f11a57392729739af091f427c7ee44bfe13e38857",
-  hostWindowsVersion: "1.4.0",
-  hostWindowsSha256: "4e135080eb415772ca9b14e6f41b22c1c6a3a5a3820bd18c9ed9512a46a58983",
+  hostWindowsVersion: "1.4.1",
+  hostWindowsSha256: "0014957fb1ad0f7d275e15b130befb88c4b73e810bf271859b796c6af12e0d13",
 };

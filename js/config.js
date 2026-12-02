@@ -8,11 +8,11 @@
 //   它的值由 tools/release-windows.sh build 印出來（要在 Windows 上跑）。
 // 版本留空字串就不顯示那一個下載按鈕。
 window.CAM_BOARD_CONFIG = {
-  clientVersion: "1.4.0",
-  clientSha256: "0673fbabe4ba880641987afd8745a7bbbeede23182e2690b5a83de7d4f4b79cf",
-  hostVersion: "1.4.0",
+  clientVersion: "1.5.0",
+  clientSha256: "7c0920f01294b6dd1ffd01e8df4c47619c28e8dae5df279baad6aa9fcab6d82b",
+  hostVersion: "1.5.0",
   hostFormat: "dmg",
-  hostSha256: "c6b985438579803ecaa4b62f11a57392729739af091f427c7ee44bfe13e38857",
+  hostSha256: "5e1773a9f9027626a0bec29195b698cdd4d24d534acba43e650a93cbf985d643",
   hostWindowsVersion: "1.4.1",
   hostWindowsSha256: "0014957fb1ad0f7d275e15b130befb88c4b73e810bf271859b796c6af12e0d13",
 };

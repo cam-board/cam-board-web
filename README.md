@@ -29,7 +29,7 @@ cam-board 對外的網站：介紹、兩個 app 的下載、安裝說明。網�
 cam-board/                 ← meta-repo，本身不部署
 ├── cam-board-core/        ← 兩端共用的規則
 ├── cam-board-client/      ← 看板端（Android）
-├── cam-board-host/        ← 鄉民端（macOS）
+├── cam-board-host/        ← 鄉民端（macOS、Windows）
 └── cam-board-web/         ← 本 repo：網站（GitHub Pages）
 ```
 
@@ -49,7 +49,7 @@ Mac 版沒有經過 Apple 的公證，系統沒辦法幫使用者確認下載到
 - 鄉民端：`beethoreven/cam-board-host`，標籤 `v<版本>`，檔名 `cam-board-host-<版本>.<格式>`。格式寫在 `js/config.js` 的 `hostFormat`：1.3.0 以前是 `zip`，1.4.0 起是 `dmg`；安裝說明會跟著它顯示對應的步驟。
 - 鄉民端 Windows 版：同一個 repo，標籤 `v<版本>-windows`，檔名 `cam-board-host-<版本>-setup.exe`。它有自己的 Release，因為安裝檔要在 Windows 上建，而 Release 發布之後不能再加檔案。
 
-版本留空字串時，那一個下載按鈕不會顯示。
+版本留空字串時，那一個下載按鈕不會顯示，安裝說明裡它的步驟與核對檢查碼的指令也一起不顯示。
 
 ### 檔案結構
 
@@ -139,7 +139,7 @@ There is a single page (`index.html`) with three tabs that switch in place; the 
 cam-board/                 ← meta-repo, not deployed itself
 ├── cam-board-core/        ← rules shared by both sides
 ├── cam-board-client/      ← board side (Android)
-├── cam-board-host/        ← viewer side (macOS)
+├── cam-board-host/        ← viewer side (macOS, Windows)
 └── cam-board-web/         ← this repo: website (GitHub Pages)
 ```
 
@@ -159,7 +159,7 @@ The installers are in the GitHub Releases of each app's own repo; this repo only
 - Viewer side: `beethoreven/cam-board-host`, tag `v<version>`, file `cam-board-host-<version>.<format>`. The format is `hostFormat` in `js/config.js`: `zip` up to 1.3.0, `dmg` from 1.4.0 on; the install instructions show the matching steps.
 - Viewer side for Windows: the same repo, tag `v<version>-windows`, file `cam-board-host-<version>-setup.exe`. It has its own release because the installer has to be built on Windows, and a release cannot take more files once it is published.
 
-When a version is an empty string, that download button is not shown.
+When a version is an empty string, that download button is not shown, and neither are its install steps or the command for checking its checksum.
 
 ### File Structure
 

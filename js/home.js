@@ -39,6 +39,11 @@
       $("host-windows-check").hidden = false;
     }
   }
+  // 沒有提供下載的那一個，安裝說明裡它的步驟和核對檢查碼的指令也不顯示，不然會叫人去按不存在的按鈕。
+  const versions = { client: cfg.clientVersion, host: cfg.hostVersion, "host-windows": cfg.hostWindowsVersion };
+  for (const element of document.querySelectorAll("[data-needs]")) {
+    element.hidden = !versions[element.dataset.needs];
+  }
 
   // 頁籤：網址帶 ?tab=，可以直接分享某一頁。
   const tabs = ["intro", "install", "privacy"];
@@ -46,7 +51,11 @@
     if (!tabs.includes(tab)) tab = "intro";
     for (const name of tabs) $(name).hidden = name !== tab;
     for (const button of $("tabs").querySelectorAll("button")) {
-      button.classList.toggle("active", button.dataset.tab === tab);
+      const chosen = button.dataset.tab === tab;
+      button.classList.toggle("active", chosen);
+      // 螢幕閱讀器看不到底色，要另外告訴它現在是哪一個。
+      if (chosen) button.setAttribute("aria-current", "page");
+      else button.removeAttribute("aria-current");
     }
     if (push) {
       const url = new URL(location.href);
@@ -57,7 +66,8 @@
   }
   $("tabs").addEventListener("click", (event) => {
     const button = event.target.closest("button");
-    if (button) show(button.dataset.tab, true);
+    // 已經打開的那一個再按一次，不多留一筆瀏覽紀錄，不然上一頁要多按幾次。
+    if (button && !button.classList.contains("active")) show(button.dataset.tab, true);
   });
   const current = () => new URLSearchParams(location.search).get("tab") || "intro";
   window.addEventListener("popstate", () => show(current(), false));

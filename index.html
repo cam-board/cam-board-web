@@ -18,7 +18,7 @@
   </header>
   <main>
     <nav class="tabs" id="tabs">
-      <button data-tab="intro" class="active">介紹</button>
+      <button data-tab="intro" class="active" aria-current="page">介紹</button>
       <button data-tab="install">安裝說明</button>
       <button data-tab="privacy">你的畫面去了哪裡</button>
     </nav>
@@ -43,7 +43,7 @@
               <span id="client-version" class="muted"></span>
             </p>
             <p class="muted check" id="client-check" hidden>檢查碼（SHA-256）：<code id="client-sha"></code></p>
-            <p class="muted">在 Android 13 的手機上測試過。Android 7.0 以上裝得起來，但較舊的版本沒有實際測試過。目前沒有在 Google Play 上架。</p>
+            <p class="muted">在 Android 13 的手機上測試過。Android 7.0 以上的 64 位元手機裝得起來，但較舊的版本沒有實際測試過；32 位元的手機不能用。目前沒有在 Google Play 上架。</p>
           </div>
         </div>
       </div>
@@ -84,16 +84,17 @@
     </section>
 
     <section id="install" hidden>
-      <div class="card">
+      <div class="card" data-needs="client">
         <h2>鄉民看板（Android）</h2>
         <ol>
           <li>用手機打開這個網頁，按「下載鄉民看板」。</li>
           <li>下載完成後點那個檔案。手機會問要不要允許這個來源安裝 App，選允許。</li>
           <li>第一次使用時，手機會問要不要允許使用相機，選允許。</li>
+          <li>Android 13 以上的手機，第一次按「註冊」時還會問要不要允許傳送通知。不允許也能用，只是切到別的 App 時，有人來看不會通知你。</li>
         </ol>
         <p class="muted">因為不是從 Google Play 安裝的，手機可能會多問一次是否確定要安裝。</p>
       </div>
-      <div class="card">
+      <div class="card" data-needs="host">
         <h2>看板的鄉民（Mac）</h2>
         <ol>
           <li data-host-format="zip">按「下載 Mac 版」，下載完成後點兩下解壓縮，把「看板的鄉民」拖到「應用程式」。</li>
@@ -105,7 +106,7 @@
         </ol>
         <p class="muted">會被擋是因為這個 App 沒有經過 Apple 付費的開發者驗證，不是因為它有問題。</p>
       </div>
-      <div class="card">
+      <div class="card" data-needs="host-windows">
         <h2>看板的鄉民（Windows）</h2>
         <ol>
           <li>按「下載 Windows 版」，下載完成後點兩下那個檔案。</li>
@@ -119,10 +120,11 @@
       </div>
       <div class="card">
         <h2>確認下載到的檔案沒有被換過</h2>
-        <p>系統沒辦法幫你驗證這些安裝檔，所以「介紹」頁的下載按鈕下面各附了一串檢查碼。想確認的話，在 Mac 的「終端機」輸入下面這一行（把檔名換成你下載的那個），印出來的那一串要跟網頁上的一模一樣：</p>
-        <p><code>shasum -a 256 ~/Downloads/<span id="host-file">cam-board-host-1.4.0.dmg</span></code></p>
-        <p>在 Windows 上，打開「PowerShell」輸入這一行（大小寫不一樣沒關係）：</p>
-        <p><code>Get-FileHash $HOME\Downloads\<span id="host-windows-file">cam-board-host-1.4.0-setup.exe</span></code></p>
+        <p>系統沒辦法幫你驗證這些安裝檔，所以「介紹」頁的下載按鈕下面各附了一串檢查碼。</p>
+        <p data-needs="host">想確認的話，在 Mac 的「終端機」輸入下面這一行（把檔名換成你下載的那個），印出來的那一串要跟網頁上的一模一樣：</p>
+        <p data-needs="host"><code>shasum -a 256 ~/Downloads/<span id="host-file">cam-board-host-1.4.0.dmg</span></code></p>
+        <p data-needs="host-windows">在 Windows 上，打開「PowerShell」輸入這一行（大小寫不一樣沒關係）：</p>
+        <p data-needs="host-windows"><code>Get-FileHash $HOME\Downloads\<span id="host-windows-file">cam-board-host-1.4.0-setup.exe</span></code></p>
         <p class="muted">不一樣就不要打開，請重新下載。</p>
       </div>
     </section>
